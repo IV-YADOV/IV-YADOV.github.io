@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5ee">
+  <meta name="description" content="Интерактивная экскурсия по Болоньскому заповеднику: семь остановок, атлас живой природы и полевой дневник исследователя.">
+  <title>Болоньский — интерактивная экскурсия</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#guide-title">К содержанию остановки</a>
+  <header class="app-header">
+    <a class="brand" href="#" aria-label="Болоньский — начало экскурсии">
+      <svg viewBox="0 0 42 46" aria-hidden="true"><path d="M22 39V22c-2-10 5-15 9-14 3 1 4 4 1 5l-4 1c-4 1-3 5-1 8 4 5 1 11-7 11H9l-5 5m18-6 7 9m2-29 9 2M8 32c5-1 10-7 13-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Болоньский<small>ЗАПОВЕДНИК · ПРИАМУРЬЕ</small></span>
+    </a>
+    <div class="header-caption"><span class="tiny-dot"></span> Интерактивная экскурсия</div>
+    <div class="header-actions">
+      <button class="icon-button help-button" data-action="help" aria-label="Как устроена экскурсия"><span data-icon="help"></span></button>
+      <button class="journal-button" data-action="journal"><span data-icon="book"></span><span class="journal-label">Мой дневник</span><span class="journal-count" id="journal-count">0</span></button>
+    </div>
+  </header>
+  <main class="expedition">
+    <section class="world" aria-label="Интерактивная схема маршрута">
+      <div class="world-heading">
+        <div><p class="eyebrow">ДАЛЬНИЙ ВОСТОК. БЛИЖЕ, ЧЕМ КАЖЕТСЯ.</p><h1>Тропами воды<br>и птиц<span>.</span></h1></div>
+        <button class="map-menu icon-button" data-action="route" aria-label="Все остановки маршрута"><span data-icon="route"></span></button>
+      </div>
+      <div class="map-area">
+        <div class="map-canvas" id="map-canvas">
+          <img class="landscape" src="assets/photos/lake-bolon-satellite.webp" alt="Спутниковый снимок озера Болонь и окрестностей" width="1024" height="702" draggable="false">
+          <svg class="route-line" viewBox="0 0 1000 760" aria-hidden="true"><path d="M172 452C150 377 252 309 345 295S466 158 580 166 746 209 780 301 827 455 746 505 603 601 471 583 381 522 329 449"/></svg>
+          <div id="map-markers"></div>
+        </div>
+      </div>
+      <div class="map-bottom">
+        <div class="map-legend"><span></span> Условные точки экскурсии<small>Озеро Болонь · спутниковый снимок NASA</small></div>
+        <button class="route-button" data-action="route"><span data-icon="route"></span><span>7 остановок</span><span data-icon="arrow-up-right"></span></button>
+      </div>
+      <div class="map-toast" id="map-toast" role="status"></div>
+    </section>
+    <section class="guide" aria-label="Путеводитель по экскурсии">
+      <div class="tour-progress"><div id="progress-fill"></div></div>
+      <div class="guide-scroll" id="guide-scroll" tabindex="-1"><div id="guide-content"></div></div>
+      <nav class="tour-controls" id="tour-controls" aria-label="Переход между остановками"></nav>
+    </section>
+  </main>
+  <footer class="status-bar"><span><span class="tiny-dot"></span> Исследуйте в своём темпе</span><span id="progress-label">Ваш маршрут начинается здесь</span><button data-action="source">Материалы экскурсии <span data-icon="arrow-up-right"></span></button></footer>
+  <dialog id="overlay" aria-labelledby="dialog-title">
+    <div class="dialog-header"><p class="eyebrow" id="dialog-eyebrow">ПОЛЕВОЙ ДНЕВНИК</p><button class="icon-button" data-action="close-dialog" aria-label="Закрыть окно"><span data-icon="x"></span></button></div>
+    <div class="dialog-content" id="dialog-content"></div>
+  </dialog>
+  <div class="sr-only" aria-live="polite" id="announcer"></div>
+  <noscript><div class="noscript">Для интерактивной экскурсии включите JavaScript. <a href="source.docx" download>Скачать полный документ</a>.</div></noscript>
+</body>
+</html>
